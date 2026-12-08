@@ -1,0 +1,15 @@
+name: PDTop
+main: rw.pdtop.PDTop
+version: 1.0
+api-version: '1.21.11'
+description: "PD.TOP leaderboards: kills, playtime and money, offline players included"
+softdepend: [Vault, Essentials]
+commands:
+  pdtop:
+    description: Manage the PD.TOP board
+    usage: /pdtop <set|remove|skip|reload>
+    aliases: [top]
+permissions:
+  pdtop.admin:
+    description: Use /pdtop
+    default: op
