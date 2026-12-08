@@ -90,7 +90,6 @@ public final class PDTop extends JavaPlugin implements Listener {
             case "remove" -> {
                 board.disable();
                 say(s, "Board removed.", true);
-              }
             }
             case "skip" -> board.skip();
             case "reload" -> {
@@ -103,4 +102,4 @@ public final class PDTop extends JavaPlugin implements Listener {
         }
         return true;
     }
-                      }
+}
