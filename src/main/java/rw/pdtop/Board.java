@@ -116,7 +116,8 @@ final class Board {
             }
             sb.append('\n');
         }
-        Component text = MM.deserialize(sb.toString());
+         String font = pl.getConfig().getString("board.font", "minecraft:default");
+        Component text = MM.deserialize(font.isEmpty() ? sb.toString() : "<font:" + font + ">" + sb);
         disp.text(text);
     }
 
