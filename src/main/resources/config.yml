@@ -2,39 +2,44 @@
 # Offline players are shown too: their numbers are saved in plugins/PDTop/data.yml.
 
 settings:
-  refresh-seconds: 30        # how often online players' numbers are updated
-  top-size: 10               # how many names on a board
-  import-per-tick: 20        # old players are imported slowly at first start (lower = less lag)
-  excluded-name-prefixes: ["."]
+  refresh-seconds: 30
+  top-size: 10
+  import-per-tick: 20
+  excluded-name-prefixes:
+  - .
 
 board:
-  # Filled in by /pdtop set (stand where you want it and run the command)
-  world: ""
-  x: 0.0
-  y: 0.0
-  z: 0.0
-  scale: 2.0                 # size of the text
-  view-range: 4.0            # bigger = visible from further away
-    font: "minecraft:default"  # clean vanilla font. Empty "" = use the server's resource pack font
-  online-name: "<gradient:#A745FF:#cf97ff><name></gradient>"
-  offline-name: "<white><name></white>"
-  rank-colors: ["#fffb00", "#cfcfcf", "#d3854d"]
-  default-rank-color: "#aaaaaa"
+  world: pvp_mine
+  x: -284.5463776544328
+  y: -27.391296926222658
+  z: -100.55142455306459
+  scale: 1.0
+  view-range: 4.0
+  background: "#80000000"
+  separator: "<gradient:#6b6b6b:#e0e0e0:#6b6b6b>━━━━━━━━━━━━━━━━━━</gradient>"
+  footer: "<dark_gray>ᴘᴀɴᴅᴀ ᴍᴄ"
+  font: "minecraft:default"
+  online-name: <gradient:#A745FF:#cf97ff><name></gradient>
+  offline-name: <white><name></white>
+  rank-colors:
+  - '#fffb00'
+  - '#cfcfcf'
+  - '#d3854d'
+  default-rank-color: '#aaaaaa'
 
-# Boards in the order they rotate. type: kills | playtime | money
 boards:
-  - type: kills
-    title: "<sprite:items:item/mace> <#ee2a2a><bold>TOP KILLS"
-    value-color: "#FFD263"
-    seconds: 15
-    minimum: 1
-  - type: playtime
-    title: "<sprite:items:item/clock_02> <#ffe344><bold>TOP PLAYTIME"
-    value-color: "#FFD263"
-    seconds: 15
-    minimum: 6000            # ticks (6000 = 5 minutes)
-  - type: money
-    title: "<sprite:items:item/gold_ingot> <#5dff7a><bold>TOP MONEY"
-    value-color: "#FFD263"
-    seconds: 15
-    minimum: 1
+- type: kills
+  title: <sprite:items:item/mace> <#ee2a2a><bold>ᴛᴏᴘ ᴋɪʟʟꜱ
+  value-color: '#FFD263'
+  seconds: 15
+  minimum: 1
+- type: playtime
+  title: <sprite:items:item/clock_02> <#ffe344><bold>ᴛᴏᴘ ᴘʟᴀʏᴛɪᴍᴇ
+  value-color: '#FFD263'
+  seconds: 15
+  minimum: 6000
+- type: money
+  title: <sprite:items:item/gold_ingot> <#5dff7a><bold>ᴛᴏᴘ ᴍᴏɴᴇʏ
+  value-color: '#FFD263'
+  seconds: 15
+  minimum: 1
