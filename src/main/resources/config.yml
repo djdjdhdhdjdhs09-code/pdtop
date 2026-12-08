@@ -15,7 +15,7 @@ board:
   z: 0.0
   scale: 2.0                 # size of the text
   view-range: 4.0            # bigger = visible from further away
-  background: "#B0000000"    # ARGB hex
+    font: "minecraft:default"  # clean vanilla font. Empty "" = use the server's resource pack font
   online-name: "<gradient:#A745FF:#cf97ff><name></gradient>"
   offline-name: "<white><name></white>"
   rank-colors: ["#fffb00", "#cfcfcf", "#d3854d"]
