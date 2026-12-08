@@ -25,6 +25,7 @@ final class Board {
     private TextDisplay disp;
     private int index;
     private int left;
+    private boolean wanted;
 
     Board(PDTop pl) {
         this.pl = pl;
@@ -47,9 +48,16 @@ final class Board {
             e.setBackgroundColor(bg(c.getString("board.background", "#B0000000")));
             e.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(s, s, s), new AxisAngle4f()));
         });
+        wanted = true;
         index = 0;
         left = 0;
         render();
+    }
+
+    /** /pdtop remove: take it away and do not bring it back. */
+    void disable() {
+        wanted = false;
+        remove();
     }
 
     void remove() {
@@ -64,6 +72,15 @@ final class Board {
         } catch (RuntimeException e) {
             return Color.fromARGB(176, 0, 0, 0);
         }
+    }
+
+    /** Brings the board back at once if a clear plugin (or anything) removed it. */
+    void watch() {
+        if (!wanted || exists() || Bukkit.getWorld(pl.getConfig().getString("board.world", "")) == null) return;
+        int keep = index;
+        spawn();
+        index = keep;
+        render();
     }
 
     boolean exists() {
@@ -100,23 +117,26 @@ final class Board {
         for (Store.Rec r : pl.store().all()) if (value(r, type) >= min) rows.add(r);
         rows.sort(Comparator.comparingDouble((Store.Rec r) -> value(r, type)).reversed());
         int size = pl.getConfig().getInt("settings.top-size", 10);
-        StringBuilder sb = new StringBuilder(String.valueOf(b.get("title"))).append("\n<#555555>────────────────\n");
+        StringBuilder sb = new StringBuilder(String.valueOf(b.get("title"))).append('\n').append(pl.getConfig().getString("board.separator", "<#555555>────────────────")).append('\n');
         List<String> rc = pl.getConfig().getStringList("board.rank-colors");
         String def = pl.getConfig().getString("board.default-rank-color", "#aaaaaa");
         for (int i = 0; i < size; i++) {
             String col = i < rc.size() ? rc.get(i) : def;
-            sb.append('<').append(col).append('>').append(i + 1).append(". ");
+            boolean top = i < 3;
+            sb.append('<').append(col).append('>').append(top ? "<b>" : "").append(i + 1).append(". ");
             if (i < rows.size()) {
                 Store.Rec r = rows.get(i);
                 boolean on = Bukkit.getPlayer(r.id) != null;
                 String nameFmt = pl.getConfig().getString(on ? "board.online-name" : "board.offline-name", "<white><name>");
-                sb.append(nameFmt.replace("<name>", r.name)).append(" <dark_gray>» <").append(vc).append('>').append(Fmt.value(type, value(r, type)));
+                sb.append(nameFmt.replace("<name>", r.name)).append(top ? "</b>" : "").append(" <dark_gray>» <").append(vc).append('>').append(Fmt.value(type, value(r, type)));
             } else {
                 sb.append("<dark_gray>---");
             }
             sb.append('\n');
         }
-         String font = pl.getConfig().getString("board.font", "minecraft:default");
+        String foot = pl.getConfig().getString("board.footer", "");
+        if (!foot.isEmpty()) sb.append(foot);
+        String font = pl.getConfig().getString("board.font", "minecraft:default");
         Component text = MM.deserialize(font.isEmpty() ? sb.toString() : "<font:" + font + ">" + sb);
         disp.text(text);
     }
@@ -132,4 +152,4 @@ final class Board {
     private static int num(Object o, int d) {
         return o instanceof Number n ? n.intValue() : d;
     }
-              }
+            }
