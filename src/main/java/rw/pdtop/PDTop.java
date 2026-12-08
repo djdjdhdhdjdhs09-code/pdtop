@@ -88,8 +88,9 @@ public final class PDTop extends JavaPlugin implements Listener {
                 say(s, "Board placed here.", true);
             }
             case "remove" -> {
-                board.remove();
+                board.disable();
                 say(s, "Board removed.", true);
+              }
             }
             case "skip" -> board.skip();
             case "reload" -> {
