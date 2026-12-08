@@ -34,6 +34,7 @@ public final class PDTop extends JavaPlugin implements Listener {
             board.spawn();
         }, 40L);
         getServer().getScheduler().runTaskTimer(this, store::pump, 60L, 1L);
+        getServer().getScheduler().runTaskTimer(this, () -> board.watch(), 100L, 2L);
         getServer().getScheduler().runTaskTimer(this, () -> {
             if (++sec % Math.max(5, getConfig().getInt("settings.refresh-seconds", 30)) == 0) {
                 store.refreshOnline();
